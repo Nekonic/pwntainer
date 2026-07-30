@@ -24,9 +24,10 @@ Here's the command to install and set everything:
 brew install docker
 brew install colima
 brew install docker-buildx
-colima start -p x64 -a x86_64 -c 8 -m 4 -d 10 --vm-type qemu
-docker-buildx -t pwn:pwn .
-docker run --security-opt seccomp=unconfined --privileged --cap-add=SYS_PTRACE -p 31337:31337 -v ./:/pwn -it pwn:pwn bash
+colima start -p x64 -a x86_64 -c 8 -m 8 -d 60 \                                                           
+  --network-address --vm-type=vz --vz-rosetta
+docker build -t pwn:pwn .
+docker run --security-opt seccomp=unconfined --privileged --cap-add=SYS_PTRACE -v ./:/pwn -it pwn:pwn bash
 ```
 
 Modified from [ScarletFireLabs](https://github.com/scarletfirelabs/docker-binaryexploitation).
