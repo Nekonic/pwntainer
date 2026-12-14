@@ -21,11 +21,9 @@ It is slower because it uses QEMU to [emulate the entire VM in x86_64](https://l
 
 Here's the command to install and set everything:
 ```sh
-brew install docker
-brew install colima
-brew install docker-buildx
-colima start -p x64 -a x86_64 -c 8 -m 8 -d 60 \                                                           
-  --network-address --vm-type=vz --vz-rosetta
+brew install docker docker-buildx colima lima-additional-guestagents qemu
+colima start -p x64 --arch x86_64 --vm-type qemu --mount-type 9p \
+  --cpu 12 --memory 16 --disk 100 --network-address
 docker build -t pwn:pwn .
 docker run --security-opt seccomp=unconfined --privileged --cap-add=SYS_PTRACE -v ./:/pwn -it pwn:pwn bash
 ```
